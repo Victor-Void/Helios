@@ -15,6 +15,18 @@
 
     <Window.Styles>
         <!-- Active button gets accent border (perf, GPU, screen modes) -->
+        <Style Selector="Button.sysinfo-toggle">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+        </Style>
+        <Style Selector="Button.sysinfo-toggle:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Button.sysinfo-toggle:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
         <Style Selector="Button.mode-active">
             <Setter Property="BorderBrush" Value="#4CC2FF" />
             <Setter Property="BorderThickness" Value="2" />
@@ -514,8 +526,19 @@
                                    Text="" VerticalAlignment="Center" />
                     </Grid>
 
-                    <!-- System Info -->
-                    <StackPanel Spacing="2" Margin="0,2,0,4">
+                    <!-- System Info (collapsible) -->
+                    <Button x:Name="buttonSysInfoToggle" Classes="sysinfo-toggle"
+                            Cursor="Hand"
+                            HorizontalAlignment="Left" HorizontalContentAlignment="Left"
+                            Click="ButtonSysInfoToggle_Click">
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <TextBlock x:Name="labelSysInfoHeader" Classes="label-dim"
+                                       Text="System Info" FontSize="11" VerticalAlignment="Center" />
+                            <TextBlock x:Name="labelSysInfoChevron" Classes="label-dim"
+                                       Text="▾" FontSize="11" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <StackPanel x:Name="panelSysInfo" Spacing="2" Margin="0,2,0,4">
                         <TextBlock x:Name="labelSysModel" Classes="label-dim" Text="" />
                         <TextBlock x:Name="labelSysBios" Classes="label-dim" Text="" />
                         <TextBlock x:Name="labelSysKernel" Classes="label-dim" Text="" />

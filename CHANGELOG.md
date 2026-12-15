@@ -1,5 +1,15 @@
 # Helios Changelog
 
+## v1.1.3
+
+- Added: the footer System Info block (model, BIOS, kernel, driver, features)
+  is now collapsible via its header; the expanded/collapsed state persists in
+  config (`sysinfo_collapsed`).
+- Fixed: removed a stale Avalonia 12 trimmer root that emitted an IL2008
+  warning on every Native AOT build.
+- Fixed: release changelogs now diff against the previous version tag instead
+  of always listing the last 20 commits.
+
 ## v1.1.2
 
 - Fixed: the live `asus-nb-wmi` PPT registers (PL1/PL2/fPPT) could stay stuck

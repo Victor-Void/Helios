@@ -42,6 +42,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         panelAudio.IsVisible = !Helpers.AppConfig.Is("disable_audio");
+        ApplySysInfoCollapsed(Helpers.AppConfig.Is("sysinfo_collapsed"));
         Labels.LanguageChanged += () => Avalonia.Threading.Dispatcher.UIThread.Post(() => ApplyLabels());
 
         // Easter egg: 7 clicks on version label opens arcade game
@@ -318,6 +319,7 @@ public partial class MainWindow : Window
         labelKeyboard.Text = Labels.Get("keyboard_header");
         labelPeripherals.Text = Labels.Get("peripherals_header");
         checkStartup.Content = Labels.Get("run_on_startup");
+        labelSysInfoHeader.Text = Labels.Get("system_info_header");
 
         // Audio panel localisation.
         labelAudio.Text = Labels.Get("audio_header_microphone");
@@ -2073,6 +2075,19 @@ public partial class MainWindow : Window
         labelSysFeatures.Text = features.Count > 0
             ? Labels.Format("features_prefix", string.Join(", ", features))
             : Labels.Get("no_features");
+    }
+
+    private void ButtonSysInfoToggle_Click(object? sender, RoutedEventArgs e)
+    {
+        bool collapsed = panelSysInfo.IsVisible;
+        Helpers.AppConfig.Set("sysinfo_collapsed", collapsed ? 1 : 0);
+        ApplySysInfoCollapsed(collapsed);
+    }
+
+    private void ApplySysInfoCollapsed(bool collapsed)
+    {
+        panelSysInfo.IsVisible = !collapsed;
+        labelSysInfoChevron.Text = collapsed ? "▸" : "▾";
     }
 
     private void CheckStartup_Changed(object? sender, RoutedEventArgs e)
