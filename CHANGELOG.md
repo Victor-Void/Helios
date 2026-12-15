@@ -1,5 +1,11 @@
 # Helios Changelog
 
+## v1.1.6
+
+- Changed: collapsing the System Info toggle now hides the entire footer
+  panel/background bar (Run on Startup, charge, info, version, Updates/Quit),
+  leaving only the arrow toggle visible; the window shrinks accordingly.
+
 ## v1.1.5
 
 - Replaced the bundled icon set with Material UI (MUI) Rounded icons from
