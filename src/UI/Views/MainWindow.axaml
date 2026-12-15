@@ -360,8 +360,7 @@
                  for fine-grained per-effect control. -->
             <Border x:Name="panelAudio" Classes="panel">
                 <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="2,0,2,0">
-                    <TextBlock Grid.Column="0" Text="&#x1F399;"
-                               FontSize="16"
+                    <ctrl:Icon Grid.Column="0" IconName="mic" Width="18" Height="18"
                                VerticalAlignment="Center" Margin="0,0,8,0" />
                     <TextBlock Grid.Column="1" x:Name="labelAudio" Classes="header"
                                Text="Microphone"

@@ -1,5 +1,10 @@
 # Helios Changelog
 
+## v1.1.7
+
+- Changed: the microphone section header now uses the MUI Rounded `MicRounded`
+  icon instead of the studio-microphone emoji.
+
 ## v1.1.6
 
 - Changed: collapsing the System Info toggle now hides the entire footer

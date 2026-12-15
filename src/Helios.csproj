@@ -35,7 +35,7 @@
     <AssemblyName>helios</AssemblyName>
     <RootNamespace>Helios</RootNamespace>
     <!-- ApplicationIcon is Windows-only; on Linux we use .desktop file icon -->
-    <Version>1.1.6</Version>
+    <Version>1.1.7</Version>
     <Description>Helios for Linux - ASUS laptop control utility</Description>
   </PropertyGroup>
 
