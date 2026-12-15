@@ -35,7 +35,7 @@
     <AssemblyName>helios</AssemblyName>
     <RootNamespace>Helios</RootNamespace>
     <!-- ApplicationIcon is Windows-only; on Linux we use .desktop file icon -->
-    <Version>1.1.4</Version>
+    <Version>1.1.5</Version>
     <Description>Helios for Linux - ASUS laptop control utility</Description>
   </PropertyGroup>
 
@@ -187,7 +187,7 @@
   </UsingTask>
 
   <Target Name="ValidateIconsTarget" BeforeTargets="CoreCompile">
-    <ValidateIcons IconsDir="$(MSBuildProjectDirectory)/UI/Assets/Icons" ReferenceSet="material-symbols" SourceDir="$(MSBuildProjectDirectory)" />
+    <ValidateIcons IconsDir="$(MSBuildProjectDirectory)/UI/Assets/Icons" ReferenceSet="mui-rounded" SourceDir="$(MSBuildProjectDirectory)" />
   </Target>
 
   <!--

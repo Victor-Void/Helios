@@ -1,5 +1,14 @@
 # Helios Changelog
 
+## v1.1.5
+
+- Replaced the bundled icon set with Material UI (MUI) Rounded icons from
+  `@mui/icons-material` (23 base icons + bold header variants).
+- Renamed the icon set to `mui-rounded` and made it the default; existing
+  `material-symbols` config values fall back to it automatically.
+- System Info remains collapsible with MUI Rounded `chevron_right` /
+  `expand_more` icons and Google Sans Flex text.
+
 ## v1.1.4
 
 - Changed: footer System Info toggle now uses rounded Material Symbols
