@@ -1824,6 +1824,7 @@ public partial class FansWindow : Window
             foreach (var (param, val) in display)
                 if (Platform.Linux.RyzenPower.IsSupported(param))
                     Platform.Linux.RyzenPower.SaveValue(param, val);
+            App.Mode?.RefreshReapplyTimer();
         }
         // Rows dropped as unsupported disappear; slider values stay put.
         RefreshRyzenRowVisibility();
@@ -2266,6 +2267,7 @@ public partial class FansWindow : Window
                 LoadPowerLimits();
                 RefreshBoostButton();
                 LoadRyzenPower();
+                App.Mode?.RefreshReapplyTimer();
                 buttonCpuReset.IsEnabled = true;
             });
         });

@@ -34,6 +34,7 @@ public partial class MainWindow : Window
     private DateTime _versionClickStart;
     private ArcadeWindow? _arcadeWindow;
 
+
     // Accent colors
     private static readonly IBrush AccentBrush = new SolidColorBrush(Color.Parse("#4CC2FF"));
     private static readonly IBrush TransparentBrush = Brushes.Transparent;
@@ -2087,7 +2088,8 @@ public partial class MainWindow : Window
     private void ApplySysInfoCollapsed(bool collapsed)
     {
         panelSysInfo.IsVisible = !collapsed;
-        labelSysInfoChevron.Text = collapsed ? "▸" : "▾";
+        iconSysInfoCollapsed.IsVisible = collapsed;
+        iconSysInfoExpanded.IsVisible = !collapsed;
     }
 
     private void CheckStartup_Changed(object? sender, RoutedEventArgs e)

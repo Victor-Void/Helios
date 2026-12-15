@@ -523,9 +523,11 @@ public partial class UpdatesWindow : Window
 
         // Clear tables
         panelBios.Children.Clear();
-        panelBios.Children.Add(new TextBlock { Text = Labels.Get("loading_bios"), Foreground = ColorDim, FontSize = 12 });
+        labelBiosLoading.Text = Labels.Get("loading_bios");
+        panelBios.Children.Add(labelBiosLoading);
         panelDrivers.Children.Clear();
-        panelDrivers.Children.Add(new TextBlock { Text = Labels.Get("loading_drivers"), Foreground = ColorDim, FontSize = 12 });
+        labelDriversLoading.Text = Labels.Get("loading_drivers");
+        panelDrivers.Children.Add(labelDriversLoading);
 
         // Check for Helios Linux self-update
         panelSelfUpdate.Children.Clear();

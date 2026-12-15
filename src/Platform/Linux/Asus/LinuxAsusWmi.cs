@@ -1137,6 +1137,17 @@ public class LinuxAsusWmi : IHardwareControl
         return true;
     }
 
+    /// <summary>
+    /// Drop the SetPptLimit dedupe cache. A platform profile write resets PPT
+    /// and nv_* limits in firmware while sysfs keeps the old values, so the
+    /// next write of the same value must not be skipped.
+    /// </summary>
+    public void ForgetPptWrites()
+    {
+        lock (_lastWrittenInt)
+            _lastWrittenInt.Clear();
+    }
+
     public AttrRange? GetAttributeRange(AttrDef attr) => AsusAttributeRange.Read(attr);
 
     public int GetPptLimit(string attribute)
@@ -1629,10 +1640,10 @@ public class LinuxAsusWmi : IHardwareControl
     {
         return linuxKeyCode switch
         {
-            // KEY_KBDILLUMUP (229) → Fn+F3 (196)
-            229 => 196,
-            // KEY_KBDILLUMDOWN (230) → Fn+F2 (197)
-            230 => 197,
+            // KEY_KBDILLUMDOWN (229) → Fn+F2 (197)
+            229 => 197,
+            // KEY_KBDILLUMUP (230) → Fn+F3 (196)
+            230 => 196,
             // KEY_TOUCHPAD_TOGGLE (0x212 = 530) → Fn+F10 (107)
             530 => 107,
             // KEY_SLEEP (142) → Fn+F11 (108)

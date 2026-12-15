@@ -528,23 +528,30 @@
 
                     <!-- System Info (collapsible) -->
                     <Button x:Name="buttonSysInfoToggle" Classes="sysinfo-toggle"
-                            Cursor="Hand"
+                            Cursor="Hand" FontFamily="Google Sans Flex"
                             HorizontalAlignment="Left" HorizontalContentAlignment="Left"
                             Click="ButtonSysInfoToggle_Click">
-                        <StackPanel Orientation="Horizontal" Spacing="4">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <ctrl:Icon x:Name="iconSysInfoCollapsed" IconName="chevron_right"
+                                       Width="14" Height="14" VerticalAlignment="Center"
+                                       IsVisible="False" />
+                            <ctrl:Icon x:Name="iconSysInfoExpanded" IconName="expand_more"
+                                       Width="14" Height="14" VerticalAlignment="Center" />
                             <TextBlock x:Name="labelSysInfoHeader" Classes="label-dim"
                                        Text="System Info" FontSize="11" VerticalAlignment="Center" />
-                            <TextBlock x:Name="labelSysInfoChevron" Classes="label-dim"
-                                       Text="▾" FontSize="11" VerticalAlignment="Center" />
                         </StackPanel>
                     </Button>
                     <StackPanel x:Name="panelSysInfo" Spacing="2" Margin="0,2,0,4">
-                        <TextBlock x:Name="labelSysModel" Classes="label-dim" Text="" />
-                        <TextBlock x:Name="labelSysBios" Classes="label-dim" Text="" />
-                        <TextBlock x:Name="labelSysKernel" Classes="label-dim" Text="" />
-                        <TextBlock x:Name="labelSysWmi" Classes="label-dim" Text="" />
+                        <TextBlock x:Name="labelSysModel" Classes="label-dim" Text=""
+                                   FontFamily="Google Sans Flex" />
+                        <TextBlock x:Name="labelSysBios" Classes="label-dim" Text=""
+                                   FontFamily="Google Sans Flex" />
+                        <TextBlock x:Name="labelSysKernel" Classes="label-dim" Text=""
+                                   FontFamily="Google Sans Flex" />
+                        <TextBlock x:Name="labelSysWmi" Classes="label-dim" Text=""
+                                   FontFamily="Google Sans Flex" />
                         <TextBlock x:Name="labelSysFeatures" Classes="label-dim" Text=""
-                                   TextWrapping="Wrap" />
+                                   FontFamily="Google Sans Flex" TextWrapping="Wrap" />
                     </StackPanel>
 
                     <!-- Version -->

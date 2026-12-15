@@ -314,6 +314,10 @@ public class App : Application
                 Power.MonitorWoke += OnMonitorWoke;
             }
 
+            // Started on battery: stop nvidia-powerd now, not at the next unplug.
+            if (AppConfig.Is("nvidia_powerd_battery") && !(Power?.IsOnAcPower() ?? true))
+                Task.Run(() => Gpu.GPUModeControl.ApplyNvidiaPowerdPolicy(false));
+
             // Apply pending GPU mode from config (e.g., Eco scheduled for reboot)
             // Then apply auto GPU mode if Optimized is enabled
             // Run on background thread - SetGpuEco can block for 30-60 seconds
@@ -496,6 +500,23 @@ public class App : Application
 
         // Log detected features
         LogFeatureDetection();
+    }
+
+    /// <summary>The installer wrote root files. If the SMU had no write access at startup,
+    /// wait for the udev rule and check again, so undervolt needs no app restart.</summary>
+    public static void RecheckSmuAccess()
+    {
+        var smu = Smu;
+        if (smu?.NoWriteAccess != true)
+            return;
+        Task.Run(() =>
+        {
+            if (!smu.WaitForWriteAccess(TimeSpan.FromSeconds(10)))
+                return;
+            Smu = new RyzenSmu();
+            if (Smu.IsAvailable)
+                Mode?.AutoRyzen();
+        });
     }
 
     private void LogFeatureDetection()

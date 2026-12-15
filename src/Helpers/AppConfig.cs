@@ -575,7 +575,7 @@ public static class AppConfig
     public static bool IsShutdownReset() => Is("shutdown_reset") || ContainsModel("FX507Z");
     // NOT WIRED ON LINUX (upstream parity stub).
     public static bool IsStopAC() => IsAlly() || Is("stop_ac");
-    public static bool IsChargeLimit6080() => ContainsModel("GU405") || ContainsModel("GU606") || ContainsModel("H760") || ContainsModel("GA403") || ContainsModel("GU605") || ContainsModel("GA605") || ContainsModel("GA503R") || (IsTUF() && !(ContainsModel("FX507Z") || ContainsModel("FA617") || ContainsModel("FA607") || ContainsModel("FX607")));
+    public static bool IsChargeLimit6080() => ContainsModel("GU405") || ContainsModel("GU606") || ContainsModel("H760") || ContainsModel("GA403") || ContainsModel("GU605") || ContainsModel("GA605") || ContainsModel("GA503R") || (IsTUF() && !(ContainsModel("FX507Z") || ContainsModel("FA617") || (ContainsModel("FA607") && !ContainsModel("FA607N")) || ContainsModel("FX607")));
 
     // Dynamic boost
     public static bool DynamicBoost5() => ContainsModel("GZ301ZE") ||
@@ -613,7 +613,7 @@ public static class AppConfig
     public static bool IsResetRequired() => ContainsModel("GA403UI") || ContainsModel("GA403UU") || ContainsModel("GA403UV") || ContainsModel("FA507XV");
     public static bool IsPowerRequired() => ContainsModel("GU605M") || ContainsModel("FX507") || ContainsModel("FX517") || ContainsModel("FX707");
 
-    public static bool IsReapplyTempRequired() => ContainsModel("GA402") || ContainsModel("GV601");
+    public static bool IsReapplyTempRequired() => ContainsModel("GA402") || ContainsModel("GV601") || Platform.Linux.RyzenPower.NeedsTempReapply;
 
     /// <summary>Reapply timer seconds, 0 = off. Default 30 on models whose EC resets the temp limit under load.</summary>
     public static int GetReapplyTime() => Get("reapply_time", IsReapplyTempRequired() ? 30 : 0);

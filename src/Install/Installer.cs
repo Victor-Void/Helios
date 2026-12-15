@@ -1243,6 +1243,7 @@ public static partial class Installer
         {
             Run("udevadm", "control", "--reload-rules");
             Run("udevadm", "trigger");
+            App.RecheckSmuAccess();
         }
         if (post.Contains(PostSystemd))
         {

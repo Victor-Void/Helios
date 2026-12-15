@@ -1,5 +1,26 @@
 # Helios Changelog
 
+## v1.1.4
+
+- Changed: footer System Info toggle now uses rounded Material Symbols
+  `chevron_right` / `expand_more` icons instead of a text chevron, and the
+  section uses the Google Sans Flex font.
+- Upstream sync for ASUS TUF Gaming A16 FA607NUG (and related hardware):
+  - Battery: 60%/80% charge limit steps now enabled for FA607N.
+  - Power limits: PPT/NVIDIA limits are re-written after a platform-profile
+    switch instead of being skipped by the write cache.
+  - Keyboard brightness hotkeys: corrected the swapped KEY_KBDILLUMDOWN/UP
+    key codes.
+  - NVIDIA: one nvidia-smi query per monitor tick; nvidia-powerd now stops
+    immediately when the app starts on battery.
+  - Ryzen APU: gfxclk sliders only offered on families that support them;
+    saved Tctl temp limit re-applied by the reapply timer; Curve Optimizer
+    uses the MP1 mailbox on APUs.
+  - USB/HID: idle AURA/LampArray streams close so the keyboard controller
+    can runtime-suspend.
+  - GPU: install/repair detects the dGPU in Eco mode without an active WMI
+    object; Updates window loading text is cleared once results load.
+
 ## v1.1.3
 
 - Added: the footer System Info block (model, BIOS, kernel, driver, features)

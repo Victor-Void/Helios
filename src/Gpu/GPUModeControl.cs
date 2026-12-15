@@ -1843,16 +1843,16 @@ public class GPUModeControl
             return true;
         if (ValidatedDgpuSlotCached())
             return true;
-        if (!AppConfig.NoGpu())
-        {
-            var wmi = App.Wmi;
-            if (wmi != null
-                && (wmi.IsFeatureSupported(AsusAttributes.DgpuDisable)
-                    || wmi.IsFeatureSupported(AsusAttributes.GpuMuxMode)))
-                return true;
-        }
+        if (!AppConfig.NoGpu() && (HasAsusAttr(AsusAttributes.DgpuDisable) || HasAsusAttr(AsusAttributes.GpuMuxMode)))
+            return true;
         return false;
     }
+
+    // Reads sysfs, not App.Wmi: the root --apply-system-files run has no App.Wmi.
+    private static bool HasAsusAttr(AttrDef a) =>
+        File.Exists(TestPathPrefix + Path.Combine(SysfsHelper.AsusWmiPlatform, a.LegacyName))
+        || File.Exists(TestPathPrefix + Path.Combine(SysfsHelper.AsusBusPlatform, a.LegacyName))
+        || File.Exists(TestPathPrefix + Path.Combine(SysfsHelper.FirmwareAttributes, a.FwAttrName, "current_value"));
 
     /// <summary>Alias kept for the installer gate (helios-gpu-boot.service
     /// applicability): identical semantics to <see cref="HasSecondGpu"/>.</summary>

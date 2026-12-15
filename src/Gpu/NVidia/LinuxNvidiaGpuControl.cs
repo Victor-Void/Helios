@@ -102,12 +102,30 @@ public class LinuxNvidiaGpuControl : IGpuControl
         return null;
     }
 
+    // one nvidia-smi spawn per monitor tick, shared by load and power
+    private const int SmiStatsCacheMs = 500;
+    private long _smiStatsAt = -SmiStatsCacheMs;
+    private string[] _smiStats = [];
+
+    /// <summary>utilization.gpu and power.draw; empty when nvidia-smi fails.</summary>
+    private string[] SmiStats()
+    {
+        long now = Environment.TickCount64;
+        if (now - _smiStatsAt >= SmiStatsCacheMs)
+        {
+            _smiStatsAt = now;
+            _smiStats = RunNvidiaSmi("--query-gpu=utilization.gpu,power.draw",
+                "--format=csv,noheader,nounits")?.Split(',', StringSplitOptions.TrimEntries) ?? [];
+        }
+        return _smiStats;
+    }
+
     // Utilization
 
     public int? GetGpuUse()
     {
-        var output = RunNvidiaSmi("--query-gpu=utilization.gpu", "--format=csv,noheader,nounits");
-        if (output != null && int.TryParse(output.Trim(), out int usage))
+        var p = SmiStats();
+        if (p.Length == 2 && int.TryParse(p[0], out int usage))
             return usage;
 
         return null;
@@ -137,8 +155,8 @@ public class LinuxNvidiaGpuControl : IGpuControl
 
     public int? GetCurrentPower()
     {
-        var output = RunNvidiaSmi("--query-gpu=power.draw", "--format=csv,noheader,nounits");
-        if (output != null && double.TryParse(output.Trim(), CultureInfo.InvariantCulture, out double watts))
+        var p = SmiStats();
+        if (p.Length == 2 && double.TryParse(p[1], CultureInfo.InvariantCulture, out double watts))
             return (int)Math.Round(watts);
 
         return null;
