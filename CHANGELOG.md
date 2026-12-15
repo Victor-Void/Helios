@@ -1,5 +1,11 @@
 # Helios Changelog
 
+## v1.1.8
+
+- Fixed: collapsing the footer now removes the window's 510 px minimum height
+  for the collapsed state, so the empty dark region shrinks away instead of
+  staying below the System Info toggle.
+
 ## v1.1.7
 
 - Changed: the microphone section header now uses the MUI Rounded `MicRounded`

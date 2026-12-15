@@ -2090,6 +2090,17 @@ public partial class MainWindow : Window
         panelSysInfo.IsVisible = !collapsed;
         iconSysInfoCollapsed.IsVisible = collapsed;
         iconSysInfoExpanded.IsVisible = !collapsed;
+        // Let the window shrink to the toggle row when the footer is hidden.
+        MinHeight = collapsed ? 0 : 510;
+        if (_layoutReady)
+        {
+            Height = double.NaN;
+            SizeToContent = SizeToContent.Manual;
+            SizeToContent = SizeToContent.Height;
+            Dispatcher.UIThread.Post(
+                () => WindowPositioner.BottomRight(this),
+                DispatcherPriority.Loaded);
+        }
     }
 
     private void CheckStartup_Changed(object? sender, RoutedEventArgs e)
