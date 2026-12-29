@@ -1,5 +1,11 @@
 # Helios Changelog
 
+## v1.1.9
+
+- New app/tray icon assets: monochrome dark tile with white rim and MUI
+  Outlined glyphs (Bolt for app icon, leaf/balance/rocket for Silent/Balanced/Turbo).
+- Updated `favicon.png`, all tray/mode PNGs, and `install/helios.png`.
+
 ## v1.1.8
 
 - Fixed: collapsing the footer now removes the window's 510 px minimum height
