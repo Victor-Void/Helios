@@ -1,5 +1,13 @@
 # Helios Changelog
 
+## v1.2.0
+
+- UI icons now use the supplied custom icon pack (`ui_icons.zip`) for the
+  mode, GPU, fans, display, keyboard, gear, microphone, EQ and battery glyphs.
+  PNG glyphs are preferred over SVG fallbacks; unused icons stay on MUI Rounded.
+- Added dedicated `fans_power`, `eco`, `standard`, and `ultimate` icon names for
+  the main-window buttons.
+
 ## v1.1.9
 
 - New app/tray icon assets: monochrome dark tile with white rim and MUI

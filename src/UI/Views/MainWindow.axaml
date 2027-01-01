@@ -105,7 +105,7 @@
                         <Button x:Name="buttonFans" Classes="helios-tall"
                                 Margin="3,0,0,0" Click="ButtonFans_Click">
                             <StackPanel HorizontalAlignment="Center" Spacing="4">
-                                <ctrl:Icon IconName="cyclone" Width="24" Height="24" HorizontalAlignment="Center" />
+                                <ctrl:Icon IconName="fans_power" Width="24" Height="24" HorizontalAlignment="Center" />
                                 <TextBlock Text="Fans + Power" HorizontalAlignment="Center" FontSize="11" />
                             </StackPanel>
                         </Button>
@@ -141,21 +141,21 @@
                         <Button x:Name="buttonEco" Classes="helios-tall"
                                 Click="ButtonEco_Click">
                             <StackPanel HorizontalAlignment="Center" Spacing="4">
-                                <ctrl:Icon IconName="herb" Width="24" Height="24" HorizontalAlignment="Center" />
+                                <ctrl:Icon IconName="eco" Width="24" Height="24" HorizontalAlignment="Center" />
                                 <TextBlock Text="Eco" HorizontalAlignment="Center" FontSize="11" />
                             </StackPanel>
                         </Button>
                         <Button x:Name="buttonStandard" Classes="helios-tall"
                                 Click="ButtonStandard_Click">
                             <StackPanel HorizontalAlignment="Center" Spacing="4">
-                                <ctrl:Icon IconName="desktop" Width="24" Height="24" HorizontalAlignment="Center" />
+                                <ctrl:Icon IconName="standard" Width="24" Height="24" HorizontalAlignment="Center" />
                                 <TextBlock Text="Standard" HorizontalAlignment="Center" FontSize="11" />
                             </StackPanel>
                         </Button>
                         <Button x:Name="buttonUltimate" Classes="helios-tall"
                                 Click="ButtonUltimate_Click">
                             <StackPanel HorizontalAlignment="Center" Spacing="4">
-                                <ctrl:Icon IconName="gamepad" Width="24" Height="24" HorizontalAlignment="Center" />
+                                <ctrl:Icon IconName="ultimate" Width="24" Height="24" HorizontalAlignment="Center" />
                                 <TextBlock Text="Ultimate" HorizontalAlignment="Center" FontSize="11" />
                             </StackPanel>
                         </Button>

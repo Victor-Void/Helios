@@ -35,7 +35,7 @@
     <AssemblyName>helios</AssemblyName>
     <RootNamespace>Helios</RootNamespace>
     <!-- ApplicationIcon is Windows-only; on Linux we use .desktop file icon -->
-    <Version>1.1.9</Version>
+    <Version>1.2.0</Version>
     <Description>Helios for Linux - ASUS laptop control utility</Description>
   </PropertyGroup>
 
@@ -133,10 +133,13 @@
             return false;
         }
 
-        // Canonical list: base SVG names (no -bold suffix) in the reference set
-        var required = Directory.EnumerateFiles(refDir, "*.svg")
+        // Canonical list: base SVG/PNG names (no -bold suffix) in the reference set
+        var required = Directory.EnumerateFiles(refDir)
+            .Where(f => f.EndsWith(".svg", StringComparison.OrdinalIgnoreCase)
+                     || f.EndsWith(".png", StringComparison.OrdinalIgnoreCase))
             .Select(Path.GetFileNameWithoutExtension)
             .Where(n => !n.EndsWith("-bold"))
+            .Distinct()
             .OrderBy(n => n, StringComparer.Ordinal)
             .ToList();
 
@@ -146,9 +149,9 @@
             var setName = Path.GetFileName(setDir);
             foreach (var icon in required)
             {
-                var p = Path.Combine(setDir, icon + ".svg");
-                if (!File.Exists(p))
-                    Log.LogError($"Icon '{icon}.svg' missing from set '{setName}' (required by reference set '{ReferenceSet}')");
+                if (!File.Exists(Path.Combine(setDir, icon + ".svg")) &&
+                    !File.Exists(Path.Combine(setDir, icon + ".png")))
+                    Log.LogError($"Icon '{icon}.svg' / '{icon}.png' missing from set '{setName}' (required by reference set '{ReferenceSet}')");
             }
         }
 
@@ -172,8 +175,9 @@
 
         foreach (var kv in referenced)
         {
-            if (!File.Exists(Path.Combine(refDir, kv.Key + ".svg")))
-                Log.LogError($"IconName=\"{kv.Key}\" in {kv.Value} has no {ReferenceSet}/{kv.Key}.svg");
+            if (!File.Exists(Path.Combine(refDir, kv.Key + ".svg")) &&
+                !File.Exists(Path.Combine(refDir, kv.Key + ".png")))
+                Log.LogError($"IconName=\"{kv.Key}\" in {kv.Value} has no {ReferenceSet}/{kv.Key}.svg or .png");
         }
 
         if (!Log.HasLoggedErrors)

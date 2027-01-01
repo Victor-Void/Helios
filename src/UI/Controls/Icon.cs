@@ -1,5 +1,8 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using AvaloniaSvg = Avalonia.Svg.Skia.Svg;
 
@@ -61,6 +64,8 @@ public class Icon : ContentControl
         // If a future use case ever needs an Icon to be the click target
         // itself, override at the call site: <controls:Icon IsHitTestVisible="True"/>.
         IsHitTestVisible = false;
+        HorizontalContentAlignment = HorizontalAlignment.Stretch;
+        VerticalContentAlignment = VerticalAlignment.Stretch;
 
         // Subscribe to the app-wide icon-set change event only while this
         // control is in the visual tree. Detach cleanup is essential: the
@@ -89,20 +94,47 @@ public class Icon : ContentControl
 
         var set = App.IconSet;
 
-        // Preferred path (with -bold suffix if requested) then plain fallback.
-        // Sets without bold variants (e.g. noto) always resolve to the plain file.
-        var candidates = Bold
+        // Build candidate stems in preference order. A PNG glyph always wins
+        // over an SVG fallback for the same name; bold PNG/SVG variants are
+        // tried first when requested, then the base glyph.
+        var stems = Bold
             ? new[] { $"{IconName}-bold", IconName }
             : new[] { IconName };
-
-        foreach (var candidate in candidates)
+        var candidates = new List<(string uriString, bool isPng)>();
+        foreach (var stem in stems)
         {
-            var uriString = $"avares://helios/UI/Assets/Icons/{set}/{candidate}.svg";
+            candidates.Add(($"avares://helios/UI/Assets/Icons/{set}/{stem}.png", true));
+            candidates.Add(($"avares://helios/UI/Assets/Icons/{set}/{stem}.svg", false));
+        }
+        // If a bold PNG doesn't exist, prefer base PNG before any bold SVG
+        // (the bundled custom glyphs ship only as base PNGs).
+        if (Bold)
+        {
+            var basePng = ($"avares://helios/UI/Assets/Icons/{set}/{IconName}.png", true);
+            candidates.Remove(basePng);
+            candidates.Insert(1, basePng);
+        }
+
+        foreach (var (uriString, isPng) in candidates)
+        {
             var uri = new Uri(uriString);
             if (!AssetLoader.Exists(uri))
                 continue;
 
-            Content = new AvaloniaSvg(default(Uri)!) { Path = uriString };
+            if (isPng)
+            {
+                Content = new Image
+                {
+                    Source = new Bitmap(AssetLoader.Open(uri)),
+                    Stretch = Stretch.Uniform,
+                    HorizontalAlignment = HorizontalAlignment.Stretch,
+                    VerticalAlignment = VerticalAlignment.Stretch,
+                };
+            }
+            else
+            {
+                Content = new AvaloniaSvg(default(Uri)!) { Path = uriString };
+            }
             return;
         }
 
