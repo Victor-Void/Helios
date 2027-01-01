@@ -1,5 +1,11 @@
 # Helios Changelog
 
+## v1.2.3
+
+- Increased UI icon sizes across the app (mode/GPU buttons 24->32 px, section
+  headers 18->22 px, small button icons 14/15 px->18 px, audio tiles 28->34 px)
+  so the new high-res icons have better presence.
+
 ## v1.2.2
 
 - Replaced the downscaled 256px UI icon PNGs with the original 1024x1024

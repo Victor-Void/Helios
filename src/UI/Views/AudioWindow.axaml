@@ -79,7 +79,7 @@
                               IsCheckedChanged="ToggleMonitor_Changed"
                               MinWidth="120" Height="34">
                     <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
-                        <ctrl:Icon IconName="headphones" Width="16" Height="16"
+                        <ctrl:Icon IconName="headphones" Width="18" Height="18"
                                    VerticalAlignment="Center" />
                         <TextBlock x:Name="labelMonitor" Text="Monitor" FontSize="12"
                                    VerticalAlignment="Center" />
@@ -103,7 +103,7 @@
                                   Content="Denoise" FontWeight="SemiBold" />
                         <Button Classes="tile-body" Click="ButtonRnnOpen_Click">
                             <StackPanel Spacing="2" HorizontalAlignment="Center">
-                                <ctrl:Icon IconName="brain" Width="28" Height="28"
+                                <ctrl:Icon IconName="brain" Width="34" Height="34"
                                            HorizontalAlignment="Center" />
                                 <TextBlock x:Name="labelRnnSubtitle"
                                            Text="RNNoise" FontSize="10"
@@ -124,7 +124,7 @@
                                   Content="Vocoder" FontWeight="SemiBold" />
                         <Button Classes="tile-body" Click="ButtonVocoderOpen_Click">
                             <StackPanel Spacing="2" HorizontalAlignment="Center">
-                                <ctrl:Icon IconName="robot" Width="28" Height="28"
+                                <ctrl:Icon IconName="robot" Width="34" Height="34"
                                            HorizontalAlignment="Center" />
                                 <TextBlock x:Name="labelVocoderSubtitle"
                                            Text="Robot" FontSize="10"
@@ -145,7 +145,7 @@
                                   Content="EQ" FontWeight="SemiBold" />
                         <Button Classes="tile-body" Click="ButtonEqOpen_Click">
                             <StackPanel Spacing="2" HorizontalAlignment="Center">
-                                <ctrl:Icon IconName="equalizer" Width="28" Height="28"
+                                <ctrl:Icon IconName="equalizer" Width="34" Height="34"
                                            HorizontalAlignment="Center" />
                                 <TextBlock x:Name="labelEqSubtitle"
                                            Text="9-band" FontSize="10"
@@ -166,7 +166,7 @@
                                   Content="Delay" FontWeight="SemiBold" />
                         <Button Classes="tile-body" Click="ButtonDelayOpen_Click">
                             <StackPanel Spacing="2" HorizontalAlignment="Center">
-                                <ctrl:Icon IconName="delay" Width="28" Height="28"
+                                <ctrl:Icon IconName="delay" Width="34" Height="34"
                                            HorizontalAlignment="Center" />
                                 <TextBlock x:Name="labelDelaySubtitle"
                                            Text="Echo line" FontSize="10"
@@ -187,7 +187,7 @@
                                   Content="Reverb" FontWeight="SemiBold" />
                         <Button Classes="tile-body" Click="ButtonReverbOpen_Click">
                             <StackPanel Spacing="2" HorizontalAlignment="Center">
-                                <ctrl:Icon IconName="wave" Width="28" Height="28"
+                                <ctrl:Icon IconName="wave" Width="34" Height="34"
                                            HorizontalAlignment="Center" />
                                 <TextBlock x:Name="labelReverbSubtitle"
                                            Text="Deep room" FontSize="10"

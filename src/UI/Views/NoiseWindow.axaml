@@ -13,7 +13,7 @@
         <StackPanel Spacing="14">
             <StackPanel Orientation="Horizontal" Spacing="6"
                         VerticalAlignment="Center">
-                <ctrl:Icon IconName="brain" Width="18" Height="18"
+                <ctrl:Icon IconName="brain" Width="22" Height="22"
                            VerticalAlignment="Center" />
                 <TextBlock x:Name="labelHeader"
                            Text="RNNoise" FontSize="16"
