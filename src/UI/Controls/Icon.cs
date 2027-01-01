@@ -123,13 +123,15 @@ public class Icon : ContentControl
 
             if (isPng)
             {
-                Content = new Image
+                var image = new Image
                 {
                     Source = new Bitmap(AssetLoader.Open(uri)),
                     Stretch = Stretch.Uniform,
                     HorizontalAlignment = HorizontalAlignment.Stretch,
                     VerticalAlignment = VerticalAlignment.Stretch,
                 };
+                RenderOptions.SetBitmapInterpolationMode(image, BitmapInterpolationMode.HighQuality);
+                Content = image;
             }
             else
             {

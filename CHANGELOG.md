@@ -1,5 +1,11 @@
 # Helios Changelog
 
+## v1.2.2
+
+- Replaced the downscaled 256px UI icon PNGs with the original 1024x1024
+  transparent source renders (glyphs now fill the canvas instead of sitting
+  in a small padded region) and enabled high-quality bitmap interpolation.
+
 ## v1.2.1
 
 - Replaced the 15 custom UI icons with freshly generated 256x256 RGBA PNGs
