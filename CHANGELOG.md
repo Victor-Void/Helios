@@ -1,5 +1,11 @@
 # Helios Changelog
 
+## v1.2.1
+
+- Replaced the 15 custom UI icons with freshly generated 256x256 RGBA PNGs
+  (transparent background, white line-art with subtle glow) matching the
+  supplied reference style, generated via Codex image generation.
+
 ## v1.2.0
 
 - UI icons now use the supplied custom icon pack (`ui_icons.zip`) for the
