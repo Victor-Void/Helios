@@ -1,5 +1,10 @@
 # Helios Changelog
 
+## v1.2.5
+
+- Tray/mode icons now all use the custom lightning-bolt glyph on the dark tile
+  with white rim, matching the app icon.
+
 ## v1.2.4
 
 - Updated app/tray icon assets to use the new high-res custom icons (bolt app
