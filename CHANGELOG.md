@@ -1,5 +1,11 @@
 # Helios Changelog
 
+## v1.2.4
+
+- Updated app/tray icon assets to use the new high-res custom icons (bolt app
+  icon, leaf Silent/Eco, balance Balanced, rocket Turbo) on the dark tile with
+  white rim.
+
 ## v1.2.3
 
 - Increased UI icon sizes across the app (mode/GPU buttons 24->32 px, section
